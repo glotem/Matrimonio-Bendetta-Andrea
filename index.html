@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benedetta & Andrea</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Montserrat', sans-serif;
+    color:#3e3e3e;
+
+    background-image:url('https://images.unsplash.com/photo-1607083206968-13611e3d76db');
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.9);
+    z-index:-1;
+}
+
+/* HERO */
+.hero {
+    height:100vh;
+    background:url('/mnt/data/4D2BE406-25E8-41FE-AA95-6ECD1C8AAF10.jpeg') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+}
+
+.hero-content {
+    position:relative;
+    color:white;
+    text-align:center;
+    animation:fadeIn 2s ease;
+}
+
+h1 {
+    font-family:'Playfair Display', serif;
+    font-size:3.5em;
+}
+
+/* COUNTDOWN */
+.countdown {
+    margin-top:20px;
+    font-size:1.2em;
+}
+
+/* MUSIC */
+.music-btn {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#c8a27a;
+    color:white;
+    padding:12px 18px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+.section {
+    padding:80px 20px;
+}
+
+.card {
+    background:white;
+    padding:40px;
+    margin:20px auto;
+    max-width:600px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    animation:fadeUp 1.5s ease;
+}
+
+/* MAP */
+.map iframe {
+    width:100%;
+    height:300px;
+    border-radius:15px;
+}
+
+/* FORM RSVP */
+form {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+
+input, select, textarea {
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-family:'Montserrat', sans-serif;
+}
+
+textarea {
+    min-height:80px;
+}
+
+button {
+    background:#c8a27a;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* SUCCESS MESSAGE */
+#successMessage {
+    display:none;
+    color:green;
+    margin-top:15px;
+}
+
+/* WHATSAPP */
+.rsvp-btn {
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    padding:15px;
+    background:#c8a27a;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+}
+
+/* ANIMAZIONI */
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Benedetta & Andrea</h1>
+        <p>18 Settembre 2026</p>
+        <div class="countdown" id="countdown"></div>
+    </div>
+</div>
+
+<!-- MUSICA -->
+<div class="music-btn" onclick="toggleMusic()">🎶 Musica</div>
+<audio id="bgmusic" loop>
+    <source src="INSERISCI_LINK_MUSICA" type="audio/mp3">
+</audio>
+
+<!-- CERIMONIA -->
+<div class="section">
+    <div class="card">
+        <h2>💍 Cerimonia</h2>
+        <p>Chiesa di San Francesco D’Assisi – Nardò</p>
+
+        <div class="map">
+            <iframe src="https://maps.google.com/maps?q=Chiesa%20San%20Francesco%20D'Assisi%20Nardò&output=embed"></iframe>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🌿 Ricevimento</h2>
+        <p>Villa Zaira – Maglie</p>
+
+        <div class="map">
+            <iframe src="https://maps.google.com/maps?q=Villa%20Zaira%20Maglie&output=embed"></iframe>
+        </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="card">
+        <h2>💌 Conferma Presenza</h2>
+        <p>Compila il modulo oppure scrivici ❤️</p>
+
+        <form id="rsvpForm">
+            <input type="text" placeholder="Nome e Cognome" required>
+
+            <select required>
+                <option value="">Parteciperai?</option>
+                <option>Si, con gioia!</option>
+                <option>No, purtroppo no</option>
+            </select>
+
+            <input type="number" placeholder="Numero persone" min="1">
+
+            <textarea placeholder="Allergie o note"></textarea>
+
+            <button type="submit">Invia conferma</button>
+        </form>
+
+        <p id="successMessage">Grazie! Conferma inviata 💕</p>
+
+        <a class="rsvp-btn" href="https://wa.me/39XXXXXXXXXX?text=Confermo%20la%20mia%20presenza%20al%20matrimonio">
+            Oppure su WhatsApp
+        </a>
+    </div>
+</div>
+
+<script>
+
+// MUSICA
+let music = document.getElementById("bgmusic");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+}
+
+// COUNTDOWN
+let countDate = new Date("Sep 18, 2026 00:00:00").getTime();
+
+setInterval(function() {
+    let now = new Date().getTime();
+    let distance = countDate - now;
+
+    let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    document.getElementById("countdown").innerHTML =
+        "Mancano " + days + " giorni e " + hours + " ore";
+
+}, 1000);
+
+// RSVP FORM
+document.getElementById("rsvpForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    document.getElementById("successMessage").style.display = "block";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
